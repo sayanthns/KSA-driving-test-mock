@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇸🇦 KSA Driving License - Final Revision Cheat Sheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0d6832 0%, #12873f 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background: white;
+            color: #0d6832;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #0d6832;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #0d6832;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            font-size: 1.5em;
+        }
+
+        .section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .section li:last-child {
+            border-bottom: none;
+        }
+
+        .bullet {
+            color: #0d6832;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .highlight {
+            background: #ffd700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .critical {
+            background: #ff6b6b;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #0d6832;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #f0f7ff;
+        }
+
+        .sign-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .sign-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .sign-shape {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .sign-name {
+            font-weight: 600;
+            color: #0d6832;
+            margin-bottom: 5px;
+        }
+
+        .sign-desc {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .exam-tips {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 25px;
+            grid-column: 1 / -1;
+        }
+
+        .exam-tips h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .exam-tips ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .exam-tips li {
+            padding: 10px 0;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exam-tips li::before {
+            content: "✓";
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .ready-banner {
+            background: linear-gradient(135deg, #0d6832 0%, #12873f 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 25px;
+            border-radius: 12px;
+            grid-column: 1 / -1;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .header .actions {
+                display: none;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .exam-tips, .ready-banner {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+
+        .key-value {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .value {
+            font-weight: bold;
+            color: #0d6832;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇸🇦 KSA DRIVING LICENSE</h1>
+            <div class="subtitle">✅ FINAL 1-PAGE REVISION CHEAT SHEET</div>
+            <div class="actions">
+                <button class="btn" onclick="window.print()">🖨️ Print PDF</button>
+                <a href="ksa-driving-test.html" class="btn">📝 Take Full Test (360 Questions)</a>
+                <button class="btn" onclick="scrollToTop()">⬆️ Back to Top</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- LICENSE BASICS -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">🚘</span>
+                    LICENSE BASICS
+                </div>
+                <ul>
+                    <li class="key-value">
+                        <span><span class="bullet">•</span>Minimum age (Private):</span>
+                        <span class="value">18 years</span>
+                    </li>
+                    <li class="key-value">
+                        <span><span class="bullet">•</span>Validity (Private):</span>
+                        <span class="value">10 years</span>
+                    </li>
+                    <li class="key-value">
+                        <span><span class="bullet">•</span>Max passengers:</span>
+                        <span class="value">9 including driver</span>
+                    </li>
+                    <li class="key-value">
+                        <span><span class="bullet">•</span>License withdrawn at:</span>
+                        <span class="critical">24 points</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- SPEED & STOPPING -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">⚡</span>
+                    SPEED & STOPPING DISTANCE
+                </div>
+                <ul>
+                    <li><span class="bullet">•</span>Stopping distance = <span class="highlight">Reaction + Braking</span></li>
+                    <li><span class="bullet">•</span>Reaction time assumed: <span class="value">1 second</span></li>
+                    <li><span class="bullet">•</span>50 km/h stopping distance: <span class="value">≈ 40 m</span></li>
+                    <li><span class="bullet">•</span>100 km/h stopping distance: <span class="value">≈ 130 m</span></li>
+                    <li><span class="bullet">•</span>Stopping distance ↑ with:
+                        <ul style="margin-left: 20px; margin-top: 5px;">
+                            <li>→ Speed</li>
+                            <li>→ Wet/sandy road</li>
+                            <li>→ Bad tyres/brakes</li>
+                            <li>→ Driver fatigue/distraction</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ACCIDENTS & EMERGENCY -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">🚨</span>
+                    ACCIDENTS & EMERGENCY
+                </div>
+                <ul>
+                    <li><span class="bullet">•</span>Injuries: Call <span class="highlight">Traffic + Ambulance</span></li>
+                    <li class="key-value">
+                        <span><span class="bullet">•</span>Red Crescent:</span>
+                        <span class="value">997</span>
+                    </li>
+                    <li class="key-value">
+                        <span><span class="bullet">•</span>Traffic Police:</span>
+                        <span class="value">911 / 993</span>
+                    </li>
+                    <li><span class="bullet">•</span>Damage only: Contact <span class="highlight">Najm</span></li>
+                    <li><span class="bullet">•</span>Never leave accident scene → <span class="critical">Criminal offence</span></li>
+                </ul>
+            </div>
+
+            <!-- TRAFFIC SIGNS -->
+            <div class="section" style="grid-column: 1 / -1;">
+                <div class="section-title">
+                    <span class="section-icon">🛑</span>
+                    TRAFFIC SIGNS (VERY IMPORTANT)
+                </div>
+                <div class="sign-grid">
+                    <div class="sign-card">
+                        <div class="sign-shape">🔺</div>
+                        <div class="sign-name">Warning Signs</div>
+                        <div class="sign-desc">Triangle + red border<br>Danger ahead</div>
+                    </div>
+                    <div class="sign-card">
+                        <div class="sign-shape">🔵</div>
+                        <div class="sign-name">Mandatory Signs</div>
+                        <div class="sign-desc">Blue circle<br>Must follow</div>
+                    </div>
+                    <div class="sign-card">
+                        <div class="sign-shape">🔴</div>
+                        <div class="sign-name">Prohibition Signs</div>
+                        <div class="sign-desc">Red circle<br>Not allowed</div>
+                    </div>
+                    <div class="sign-card">
+                        <div class="sign-shape">⛔</div>
+                        <div class="sign-name">STOP Sign</div>
+                        <div class="sign-desc">Octagon<br>Full stop required</div>
+                    </div>
+                    <div class="sign-card">
+                        <div class="sign-shape">🔻</div>
+                        <div class="sign-name">Give Way</div>
+                        <div class="sign-desc">Inverted triangle<br>Yield priority</div>
+                    </div>
+                    <div class="sign-card">
+                        <div class="sign-shape">🟢</div>
+                        <div class="sign-name">Guide Signs</div>
+                        <div class="sign-desc">Green: City roads<br>Blue: Highways<br>Brown: Tourist</div>
+                    </div>
+                    <div class="sign-card">
+                        <div class="sign-shape">🚧</div>
+                        <div class="sign-name">Work Zone</div>
+                        <div class="sign-desc">Yellow + red border<br>Temporary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PEDESTRIANS & PRIORITY -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">🚶</span>
+                    PEDESTRIANS & PRIORITY
+                </div>
+                <ul>
+                    <li><span class="bullet">•</span>Pedestrians always have <span class="highlight">priority at crossings</span></li>
+                    <li><span class="bullet">•</span>Blinking green pedestrian light: Signal turning red soon</li>
+                    <li><span class="bullet">•</span>Driver turning at junction → must give way to pedestrians</li>
+                    <li><span class="bullet">•</span>Red pedestrian light: <span class="critical">Do NOT cross</span></li>
+                </ul>
+            </div>
+
+            <!-- EMERGENCY & SCHOOL BUSES -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">🚑</span>
+                    EMERGENCY & SCHOOL BUSES
+                </div>
+                <ul>
+                    <li><span class="bullet">•</span>Emergency vehicles = <span class="highlight">Siren + flashing lights</span></li>
+                    <li><span class="bullet">•</span>Give way immediately</li>
+                    <li><span class="bullet">•</span>Do NOT follow closer than <span class="critical">50 m</span></li>
+                    <li><span class="bullet">•</span>School bus stopped for students → <span class="critical">ALL vehicles must stop</span></li>
+                </ul>
+            </div>
+
+            <!-- VIOLATIONS TABLE -->
+            <div class="section" style="grid-column: 1 / -1;">
+                <div class="section-title">
+                    <span class="section-icon">🚦</span>
+                    VIOLATIONS & POINTS (MEMORIZE)
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Violation</th>
+                                <th>Points</th>
+                                <th>Fine (SAR)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Driving under alcohol/drugs</strong></td>
+                                <td><span class="critical">24</span></td>
+                                <td>Heavy + jail</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Drifting</strong></td>
+                                <td><span class="critical">24</span></td>
+                                <td>Vehicle impound</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Red light jump</strong></td>
+                                <td>12</td>
+                                <td>3,000–6,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Speeding &gt;25 km/h</strong></td>
+                                <td>6</td>
+                                <td>Varies</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Not stopping at STOP</strong></td>
+                                <td>6</td>
+                                <td>500–900</td>
+                            </tr>
+                            <tr>
+                                <td><strong>No seat belt</strong></td>
+                                <td>2</td>
+                                <td>150–300</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mobile phone use</strong></td>
+                                <td>2</td>
+                                <td>500–900</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- DRIVER OBLIGATIONS -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">👮</span>
+                    DRIVER OBLIGATIONS
+                </div>
+                <ul>
+                    <li><span class="bullet">•</span><strong>Do NOT drive when:</strong>
+                        <ul style="margin-left: 20px; margin-top: 5px;">
+                            <li>→ Tired / sick</li>
+                            <li>→ Using mobile</li>
+                            <li>→ Under alcohol/drugs</li>
+                        </ul>
+                    </li>
+                    <li><span class="bullet">•</span><strong>Before driving check:</strong>
+                        <ul style="margin-left: 20px; margin-top: 5px;">
+                            <li>→ Brakes</li>
+                            <li>→ Lights</li>
+                            <li>→ Tyres</li>
+                            <li>→ Mirrors</li>
+                        </ul>
+                    </li>
+                    <li><span class="bullet">•</span>Seat belt mandatory for <span class="highlight">ALL passengers</span></li>
+                    <li><span class="bullet">•</span>Children &lt;10 years → <span class="critical">NO front seat</span></li>
+                </ul>
+            </div>
+
+            <!-- SCENARIO RULES -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">⚠️</span>
+                    SCENARIO RULES (VERY COMMON)
+                </div>
+                <ul>
+                    <li><span class="bullet">•</span>Traffic officer instruction <span class="highlight">overrules traffic lights</span></li>
+                    <li><span class="bullet">•</span>No signs at intersection → Vehicle from <span class="highlight">RIGHT</span> has priority</li>
+                    <li><span class="bullet">•</span>Double solid line → <span class="critical">NO crossing</span></li>
+                    <li><span class="bullet">•</span><strong>Overtaking prohibited at:</strong>
+                        <ul style="margin-left: 20px; margin-top: 5px;">
+                            <li>→ Curves</li>
+                            <li>→ Hills</li>
+                            <li>→ Intersections</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- EXAM STRATEGY -->
+            <div class="exam-tips">
+                <h3>✅ EXAM STRATEGY (IMPORTANT)</h3>
+                <ul>
+                    <li>Signs = highest weight</li>
+                    <li>Points & fines = frequent MCQs</li>
+                    <li>If confused → choose safest option</li>
+                    <li>Traffic officer > signals > signs</li>
+                </ul>
+            </div>
+
+            <!-- READY BANNER -->
+            <div class="ready-banner">
+                🏁 READY FOR EXAM<br>
+                <div style="font-size: 0.7em; margin-top: 10px; font-weight: normal;">
+                    If you can recall this one page, you can PASS confidently!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
