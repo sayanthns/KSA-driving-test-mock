@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇸🇦 KSA Driving License Test - Complete (360 Questions)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0d6832 0%, #12873f 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 8px;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #ffd700;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #0d6832;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .question-container {
+            padding: 30px;
+        }
+
+        .section-title {
+            background: #f0f7ff;
+            padding: 15px 20px;
+            margin: -30px -30px 30px -30px;
+            border-bottom: 3px solid #2a5298;
+            font-size: 1.2em;
+            color: #1e3c72;
+            font-weight: 600;
+        }
+
+        .question {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 5px solid #2a5298;
+            transition: all 0.3s ease;
+        }
+
+        .question.answered-correct {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .question.answered-wrong {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #222;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05em;
+        }
+
+        .option:hover:not(.disabled) {
+            background: #f0f7ff;
+            border-color: #2a5298;
+            transform: translateX(5px);
+        }
+
+        .option-letter {
+            background: #e9ecef;
+            color: #495057;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            cursor: default;
+        }
+
+        .option.correct .option-letter {
+            background: #28a745;
+            color: white;
+        }
+
+        .option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            cursor: default;
+        }
+
+        .option.wrong .option-letter {
+            background: #dc3545;
+            color: white;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .feedback.wrong {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .navigation {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 2px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-button {
+            padding: 12px 30px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background: #1e3c72;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-button {
+            padding: 8px 16px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s ease;
+        }
+
+        .filter-button.active {
+            background: #2a5298;
+            color: white;
+            border-color: #2a5298;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .stats {
+                flex-wrap: wrap;
+            }
+
+            .question-container {
+                padding: 20px;
+            }
+
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .filter-buttons {
+                justify-content: center;
+            }
+        }
+
+        .completion-message {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #0d6832 0%, #12873f 100%);
+            color: white;
+            margin: 20px;
+            border-radius: 15px;
+        }
+
+        .completion-message h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .completion-message .score {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇸🇦 KSA DRIVING LICENSE TEST</h1>
+            <p>Complete Master Question Bank - All Parts (Questions 1-360)</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="answeredCount">0</div>
+                <div class="stat-label">Answered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="correctCount" style="color: #28a745;">0</div>
+                <div class="stat-label">Correct</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="wrongCount" style="color: #dc3545;">0</div>
+                <div class="stat-label">Wrong</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="scorePercent">0%</div>
+                <div class="stat-label">Score</div>
+            </div>
+        </div>
+
+        <div class="navigation" style="border-top: none; border-bottom: 2px solid #e0e0e0;">
+            <div class="filter-buttons">
+                <button class="filter-button active" onclick="filterQuestions('all')">All Questions</button>
+                <button class="filter-button" onclick="filterQuestions('unanswered')">Unanswered</button>
+                <button class="filter-button" onclick="filterQuestions('correct')">Correct</button>
+                <button class="filter-button" onclick="filterQuestions('wrong')">Wrong</button>
+            </div>
+        </div>
+
+        <div class="question-container" id="questionsContainer">
+            <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="navigation">
+            <button class="nav-button" onclick="scrollToTop()">↑ Back to Top</button>
+            <button class="nav-button" onclick="resetTest()">🔄 Reset Test</button>
+        </div>
+    </div>
+
+    <script>
+        // Questions database with correct answers
+        const questions = [
+            // SECTION 1 – LICENSE & BASIC RULES (Q1–15)
+            {section: "LICENSE & BASIC RULES", q: "What is the minimum age to obtain a private driving license in Saudi Arabia?", options: ["16", "17", "18", "21"], answer: 2},
+            {section: "LICENSE & BASIC RULES", q: "A private driving license in KSA is valid for a maximum of:", options: ["5 years", "7 years", "10 years", "Lifetime"], answer: 2},
+            {section: "LICENSE & BASIC RULES", q: "Which vehicles can be driven using a private driving license?", options: ["All vehicles", "Heavy transport vehicles", "Small private vehicles up to permitted weight", "Buses with more than 15 passengers"], answer: 2},
+            {section: "LICENSE & BASIC RULES", q: "What is the maximum number of passengers allowed in a private vehicle?", options: ["7", "8", "9 including driver", "12"], answer: 2},
+            {section: "LICENSE & BASIC RULES", q: "Driving without carrying your license while driving is considered:", options: ["Allowed", "Warning only", "Traffic violation", "Criminal offense"], answer: 2},
+            {section: "LICENSE & BASIC RULES", q: "A temporary driving permit may be issued at the age of:", options: ["16", "17", "18", "21"], answer: 1},
+            {section: "LICENSE & BASIC RULES", q: "Which of the following information appears on a Saudi driving license?", options: ["Home address", "Blood group", "Employer name", "Vehicle number"], answer: 1},
+            {section: "LICENSE & BASIC RULES", q: "If traffic fines are unpaid, license issuance will be:", options: ["Allowed", "Delayed", "Ignored", "Automatically approved"], answer: 1},
+            {section: "LICENSE & BASIC RULES", q: "A public driving license requires a minimum age of:", options: ["18", "19", "20", "21"], answer: 2},
+            {section: "LICENSE & BASIC RULES", q: "The validity of a public driving license is:", options: ["3 years", "5 years", "7 years", "10 years"], answer: 1},
+            {section: "LICENSE & BASIC RULES", q: "Which license allows driving taxis?", options: ["Private license", "Public Category 1", "Public Category 2", "Motorcycle license"], answer: 1},
+            {section: "LICENSE & BASIC RULES", q: "A motorcycle driving license is valid for:", options: ["3 years", "5 years", "7 years", "10 years"], answer: 1},
+            {section: "LICENSE & BASIC RULES", q: "Which condition is mandatory for all license types?", options: ["Saudi nationality", "Regular residency (for non-Saudis)", "Owning a vehicle", "Employer letter"], answer: 1},
+            {section: "LICENSE & BASIC RULES", q: "License withdrawal happens when points reach:", options: ["18", "20", "22", "24"], answer: 3},
+            {section: "LICENSE & BASIC RULES", q: "After permanent license revocation, a new license can be applied after:", options: ["6 months", "1 year", "2 years", "5 years"], answer: 1},
+
+            // SECTION 2 – SPEED, DISTANCE & SAFETY (Q16–35)
+            {section: "SPEED, DISTANCE & SAFETY", q: "Stopping distance consists of:", options: ["Speed + braking", "Reaction + braking", "Acceleration + braking", "Skidding only"], answer: 1},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Reaction time assumed in calculations is:", options: ["0.5 second", "1 second", "1.5 seconds", "2 seconds"], answer: 1},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Reaction distance increases mainly due to:", options: ["Engine condition", "Driver fatigue or distraction", "Road width", "Vehicle color"], answer: 1},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Braking distance becomes longer when:", options: ["Speed is low", "Road is dry", "Road is wet or sandy", "Tires are new"], answer: 2},
+            {section: "SPEED, DISTANCE & SAFETY", q: "At 50 km/h, approximate stopping distance is:", options: ["25 m", "30 m", "40 m", "60 m"], answer: 2},
+            {section: "SPEED, DISTANCE & SAFETY", q: "At 100 km/h, stopping distance is approximately:", options: ["80 m", "100 m", "130 m", "150 m"], answer: 2},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Driving speed must always be adapted to:", options: ["Driver confidence", "Vehicle power", "Surrounding conditions", "Road length"], answer: 2},
+            {section: "SPEED, DISTANCE & SAFETY", q: "High speed is dangerous mainly because:", options: ["Vehicles are expensive", "Humans cannot judge speed accurately", "Roads are narrow", "Engines overheat"], answer: 1},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Heavy vehicle load will:", options: ["Reduce braking distance", "Not affect braking", "Increase braking distance", "Improve control"], answer: 2},
+            {section: "SPEED, DISTANCE & SAFETY", q: "What reduces stopping distance?", options: ["Increasing speed", "Reduced attention", "Reducing speed", "Driving closer"], answer: 2},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Using a mobile phone affects stopping distance by:", options: ["Reducing braking distance", "Increasing reaction distance", "Improving awareness", "No effect"], answer: 1},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Emergency braking on dry road will:", options: ["Increase braking distance", "Reduce braking distance", "Not change braking distance", "Make no difference"], answer: 1},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Safety distance should be increased when:", options: ["Road is clear", "Traffic is light", "Visibility is poor", "Driving slowly"], answer: 2},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Speed difference between pedestrians and vehicles creates:", options: ["Comfort", "Safety", "High risk situations", "No effect"], answer: 2},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Pedestrians usually move at approximately:", options: ["2 km/h", "4–5 km/h", "10 km/h", "15 km/h"], answer: 1},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Which factor does NOT affect stopping distance?", options: ["Speed", "Driver condition", "Road condition", "Vehicle color"], answer: 3},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Engine braking helps by:", options: ["Increasing speed", "Reducing braking distance", "Increasing fuel use", "Making noise"], answer: 1},
+            {section: "SPEED, DISTANCE & SAFETY", q: "A tired driver should:", options: ["Drive slowly", "Open windows", "Stop driving", "Drink coffee and continue"], answer: 2},
+            {section: "SPEED, DISTANCE & SAFETY", q: "High speed in residential areas is dangerous mainly because of:", options: ["Speed cameras", "Pedestrians", "Road signs", "Traffic lights"], answer: 1},
+            {section: "SPEED, DISTANCE & SAFETY", q: "Speed control is essential because driving decisions are made within:", options: ["Minutes", "Seconds", "Hours", "Days"], answer: 1},
+
+            // SECTION 3 – ACCIDENTS & LEGAL DUTIES (Q36–55)
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "An accident is recorded as a death if the injured person dies within:", options: ["7 days", "15 days", "30 days", "60 days"], answer: 2},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "The most common cause of accidents in KSA is:", options: ["Road condition", "Vehicle condition", "Speeding", "Weather"], answer: 2},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Using mobile phone while driving contributes to accidents because it:", options: ["Improves reaction", "Distracts attention", "Reduces speed", "Helps navigation"], answer: 1},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Minor accidents include:", options: ["Death", "Serious injury", "Property damage under specified value", "Court involvement"], answer: 2},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Major accidents include:", options: ["Small scratches", "No injuries", "Death or serious injury", "Parking damage"], answer: 2},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "In case of accident with injuries, first action is to:", options: ["Call Najm", "Take photos", "Call emergency services", "Move vehicles"], answer: 2},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Red Crescent emergency number is:", options: ["911", "993", "997", "999"], answer: 2},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Accident with damage only should be reported to:", options: ["Police station", "Najm", "Hospital", "Insurance office only"], answer: 1},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Leaving accident scene without reason is considered:", options: ["Acceptable", "Minor mistake", "Criminal offense", "Warning"], answer: 2},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Vehicles involved in accidents may be moved if:", options: ["Police allows only", "Traffic is obstructed", "Accident is simple and agreed", "Both B and C"], answer: 3},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Accident caused by force majeure may result in:", options: ["Higher penalty", "License cancellation", "Penalty waiver", "Jail only"], answer: 2},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Driver under alcohol/drugs causing accident will be:", options: ["Warned", "Released immediately", "Referred to prosecution", "Fined only"], answer: 2},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Traffic employees' instructions must be followed because they:", options: ["Represent the state", "Wear uniform", "Are optional", "Are advisory"], answer: 0},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "If traffic officer contradicts traffic signal, follow:", options: ["Signal", "Officer", "Road sign", "Other drivers"], answer: 1},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Accident report must include:", options: ["Weather only", "Driver name only", "Circumstances and location", "Insurance policy number only"], answer: 2},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Failure to comply after accident may result in:", options: ["No action", "Fine or imprisonment", "Warning letter", "License upgrade"], answer: 1},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Accident involving death allows detention up to:", options: ["24 hours", "48 hours", "72 hours", "1 week"], answer: 1},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "If fine is unpaid within specified period, driver pays:", options: ["Minimum fine", "Maximum fine", "Half fine", "No fine"], answer: 1},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Traffic violations are recorded using:", options: ["Multiple forms", "Unified violation form", "Handwritten notes", "Verbal warning"], answer: 1},
+            {section: "ACCIDENTS & LEGAL DUTIES", q: "Automatic violations include:", options: ["Camera-detected offenses", "Verbal offenses", "Parking advice", "Officer warnings"], answer: 0},
+
+            // SECTION 4 – ROAD PARTS & BASIC SIGNS (Q56–75)
+            {section: "ROAD PARTS & BASIC SIGNS", q: "A highway is defined as a road that:", options: ["Serves properties directly", "Has controlled entrances and exits", "Is inside residential areas", "Has no speed limit"], answer: 1},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "A service road is used mainly to:", options: ["Increase speed", "Serve nearby properties", "Replace highways", "Park vehicles"], answer: 1},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "A traffic island is used to:", options: ["Park vehicles", "Divide traffic directions", "Increase speed", "Stop pedestrians"], answer: 1},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "A merge lane allows vehicles to:", options: ["Stop", "Enter traffic flow", "Reverse", "Park"], answer: 1},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "A sidewalk is intended for:", options: ["Vehicles", "Bicycles", "Pedestrians", "Parking"], answer: 2},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Pedestrian crossings may be marked by:", options: ["Yellow lines", "White markings", "Red arrows", "Green lights only"], answer: 1},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Warning signs are usually placed:", options: ["After danger", "At danger", "Before danger", "Randomly"], answer: 2},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Warning signs shape is:", options: ["Circle", "Triangle", "Rectangle", "Octagon"], answer: 1},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Regulatory signs are generally:", options: ["Triangular", "Circular", "Rectangular", "Diamond"], answer: 1},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Blue circular sign indicates:", options: ["Prohibition", "Mandatory instruction", "Warning", "Guide"], answer: 1},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Red circular sign indicates:", options: ["Mandatory", "Prohibition", "Guide", "Information"], answer: 1},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "STOP sign shape is:", options: ["Triangle", "Circle", "Rectangle", "Octagon"], answer: 3},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Give way sign shape is:", options: ["Circle", "Square", "Inverted triangle", "Rectangle"], answer: 2},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Guide signs are generally:", options: ["Circular", "Triangular", "Rectangular or square", "Octagonal"], answer: 2},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Green background guide signs indicate:", options: ["Tourist places", "Highways", "City roads", "Work zones"], answer: 1},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Blue background guide signs indicate:", options: ["Inside city", "Outside city / highways", "Hospitals", "Work zones"], answer: 0},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Brown guide signs indicate:", options: ["Speed limits", "Parking", "Tourist/religious places", "No entry"], answer: 2},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Temporary work zone signs are colored:", options: ["Blue and white", "Yellow and red", "Green and white", "Black and white"], answer: 1},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Destroying traffic signs is:", options: ["Allowed", "Minor offense", "Traffic violation", "Encouraged"], answer: 2},
+            {section: "ROAD PARTS & BASIC SIGNS", q: "Traffic signs are placed mainly on the:", options: ["Left side", "Right side", "Middle of road", "Overhead only"], answer: 1},
+
+            // SECTION 5 – PEDESTRIANS & PRIORITY (Q76–95)
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrians have priority at:", options: ["Intersections only", "Highways", "Pedestrian crossings", "Service roads"], answer: 2},
+            {section: "PEDESTRIANS & PRIORITY", q: "Driver approaching pedestrian crossing must:", options: ["Speed up", "Slow down and prepare to stop", "Honk", "Ignore"], answer: 1},
+            {section: "PEDESTRIANS & PRIORITY", q: "Blinking green pedestrian signal means:", options: ["Start crossing", "Signal will turn red soon", "Vehicles stop", "Pedestrians stop immediately"], answer: 1},
+            {section: "PEDESTRIANS & PRIORITY", q: "Red pedestrian signal means:", options: ["Cross quickly", "Cross carefully", "Do not cross", "Optional crossing"], answer: 2},
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrians crossing highways is:", options: ["Allowed", "Allowed carefully", "Traffic violation", "Encouraged"], answer: 2},
+            {section: "PEDESTRIANS & PRIORITY", q: "Driver turning at intersection must give way to:", options: ["Vehicles only", "Pedestrians", "Bicycles only", "No one"], answer: 1},
+            {section: "PEDESTRIANS & PRIORITY", q: "Elderly pedestrians require:", options: ["No attention", "Extra caution", "Faster driving", "Ignoring"], answer: 1},
+            {section: "PEDESTRIANS & PRIORITY", q: "Children are unpredictable because they:", options: ["Are trained", "Assess risk well", "Are easily distracted", "Follow rules strictly"], answer: 2},
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrians without traffic light crossing require driver to:", options: ["Ignore them", "Speed up", "Be cautious and give way", "Use horn"], answer: 2},
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrian zones are intended for:", options: ["Vehicles", "Parking", "Pedestrians", "Motorcycles"], answer: 2},
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrian safety is endangered mainly by:", options: ["Speed", "Color of car", "Engine type", "Music"], answer: 0},
+            {section: "PEDESTRIANS & PRIORITY", q: "Drivers must always check for pedestrians when:", options: ["Driving straight", "Turning", "Parking", "Refueling"], answer: 1},
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrians should cross roads using:", options: ["Any place", "Nearest crossing", "Highways", "Service roads"], answer: 1},
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrians should walk on roads facing:", options: ["Same direction as traffic", "Opposite direction of traffic", "Middle of road", "Shoulder"], answer: 1},
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrian crossing lines are usually:", options: ["Yellow", "White", "Red", "Blue"], answer: 1},
+            {section: "PEDESTRIANS & PRIORITY", q: "Driver must not endanger pedestrians on:", options: ["Highways", "Sidewalks", "Parking areas", "Service roads"], answer: 1},
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrian signals are installed mainly to:", options: ["Delay traffic", "Increase speed", "Organize crossing", "Confuse drivers"], answer: 2},
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrians approaching blinking green signal should:", options: ["Start crossing", "Stop and wait", "Run fast", "Ignore signal"], answer: 1},
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrians already on road during blinking green should:", options: ["Stop", "Return", "Finish crossing quickly", "Sit down"], answer: 2},
+            {section: "PEDESTRIANS & PRIORITY", q: "Pedestrian priority applies mainly for safety because:", options: ["Cars are heavy", "Cars are fast", "Pedestrians are vulnerable", "Roads are narrow"], answer: 2},
+
+            // SECTION 6 – EMERGENCY VEHICLES & SCHOOL BUSES (Q96–120)
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Emergency vehicles have priority when using:", options: ["Headlights", "Parking lights", "Siren and flashing lights", "Horn only"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "When emergency vehicle approaches, driver must:", options: ["Follow it", "Stop suddenly", "Clear the way", "Speed up"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Minimum distance behind emergency vehicle is:", options: ["20 m", "30 m", "50 m", "100 m"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Driving directly behind emergency vehicle is:", options: ["Allowed", "Encouraged", "Prohibited", "Mandatory"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Emergency vehicles may violate traffic rules if they:", options: ["Want to", "Are late", "Do not endanger others", "Have siren off"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "School buses must stop to:", options: ["Refuel", "Load/unload students", "Park", "Overtake"], answer: 1},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Other vehicles when school bus stops must:", options: ["Overtake carefully", "Honk", "Stop and wait", "Change lane"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "School bus doors should open only when:", options: ["Moving", "Slowing", "Fully stopped", "On highway"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "School bus passengers should enter from:", options: ["Left side", "Right side", "Rear", "Road side"], answer: 1},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Overtaking school bus during boarding is:", options: ["Allowed", "Allowed slowly", "Prohibited", "Optional"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Official processions must be:", options: ["Interrupted", "Given way", "Ignored", "Followed"], answer: 1},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Official processions announce approach using:", options: ["Hand signals", "Horn only", "Audio and light signals", "Speed"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Vehicles should stand on which side during procession?", options: ["Left", "Right", "Middle", "Shoulder"], answer: 1},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Drivers may move only after procession passes or:", options: ["Immediately", "When horn stops", "According to instructions", "After 5 minutes"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Following emergency vehicles closely is dangerous because:", options: ["Fine only", "Obstructs emergency work", "Saves time", "Improves safety"], answer: 1},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Emergency lanes are intended for:", options: ["Parking", "Overtaking", "Emergency vehicles", "Slow traffic"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Using emergency lane without emergency is:", options: ["Allowed", "Recommended", "Traffic violation", "Optional"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Ambulance drivers are allowed to violate rules if:", options: ["Late", "Siren on", "Safety is ensured", "Roads are empty"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Emergency vehicle priority applies even at:", options: ["Green light", "Red light", "Intersections", "All of the above"], answer: 3},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "School bus markings indicate:", options: ["Cargo vehicle", "Public transport", "School transportation", "Tourist vehicle"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "School bus safety rules exist mainly to protect:", options: ["Driver", "Vehicle", "Students", "Traffic flow"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Emergency vehicles include:", options: ["Ambulance", "Police", "Civil defense", "All of the above"], answer: 3},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Driver must not chase emergency vehicles because:", options: ["It is slow", "It blocks others", "It is prohibited", "All of the above"], answer: 3},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Emergency vehicles require cooperation from:", options: ["Police only", "Pedestrians only", "All road users", "Bus drivers only"], answer: 2},
+            {section: "EMERGENCY VEHICLES & SCHOOL BUSES", q: "Failure to give way to emergency vehicles results in:", options: ["Warning", "No action", "Traffic violation", "Reward"], answer: 2},
+
+            // SECTION 7 – TRAFFIC SIGNS (HEAVY + TRICKY) (Q121–160)
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A triangular sign with a red border and curved arrow warns of:", options: ["Mandatory turn", "Dangerous curve ahead", "End of road", "Speed limit"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A warning sign showing animals indicates:", options: ["Zoo nearby", "Animal crossing area", "Farm entrance", "No animals allowed"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A circular sign with red border and number \"60\" means:", options: ["Minimum speed 60", "Recommended speed", "Maximum speed 60", "End of speed limit"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A blue circular sign with straight arrow indicates:", options: ["Optional direction", "Warning", "Mandatory straight movement", "No entry"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A red circular sign with diagonal line means:", options: ["Mandatory action", "Prohibition", "Guide", "Warning"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A rectangular green sign with white text usually indicates:", options: ["Tourist place", "City streets", "Work zone", "Prohibition"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Brown guide signs are mainly used for:", options: ["Hospitals", "Airports", "Religious or tourist places", "Speed limits"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Yellow signs with red borders are used for:", options: ["Permanent danger", "Temporary road works", "City limits", "Parking zones"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "STOP sign requires the driver to:", options: ["Slow down", "Yield", "Stop completely", "Honk"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Give-way sign requires the driver to:", options: ["Stop completely", "Speed up", "Give priority to other vehicles", "Ignore traffic"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A broken white line on the road means:", options: ["No crossing", "Crossing allowed", "Parking only", "Stop"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Double continuous lines mean:", options: ["Overtaking allowed", "Lane change allowed", "Crossing prohibited", "Parking allowed"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Pedestrian crossing signs are usually accompanied by:", options: ["Speed limit", "White road markings", "Red arrows", "Blue lights"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A blue sign with pedestrian symbol indicates:", options: ["Warning", "Mandatory pedestrian path", "Prohibition", "Tourist area"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Children crossing sign warns drivers to:", options: ["Speed up", "Drive normally", "Slow down and be cautious", "Stop always"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A no-entry sign applies to:", options: ["Heavy vehicles only", "All vehicles", "Motorcycles only", "Pedestrians"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Speed limit end sign indicates:", options: ["New speed limit", "No speed control", "End of restriction", "Mandatory speed"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Parking prohibition signs usually indicate:", options: ["Parking allowed anytime", "Parking allowed with fee", "Parking or waiting prohibited", "Parking only at night"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Traffic signs are reflective mainly to:", options: ["Look attractive", "Save energy", "Be visible at night", "Reduce speed"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Traffic signs are mainly placed on the:", options: ["Left side of road", "Right side of road", "Middle of road", "Behind vehicles"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Destroying or tampering with traffic signs is:", options: ["Allowed", "Ignored", "Traffic violation", "Encouraged"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Warning signs are placed far enough before danger to:", options: ["Surprise drivers", "Allow timely reaction", "Block traffic", "Reduce road width"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Which sign shape is unique and easily recognized from all sides?", options: ["Triangle", "Circle", "Rectangle", "Octagon"], answer: 3},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Regulatory signs represent:", options: ["Advice only", "Traffic laws", "Suggestions", "Optional rules"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Ignoring regulatory signs may result in:", options: ["No action", "Advice", "Fine and penalty", "License reward"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A sign indicating \"No overtaking\" is usually:", options: ["Blue circle", "Red circle", "Triangle", "Rectangle"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Roadwork signs warn drivers mainly to:", options: ["Increase speed", "Change route", "Be cautious and slow down", "Stop immediately"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Guide signs provide information about:", options: ["Fines", "Laws", "Directions and destinations", "Warnings"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Mandatory signs must be:", options: ["Ignored at night", "Followed strictly", "Followed optionally", "Followed only by trucks"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Which sign color combination indicates prohibition?", options: ["Blue + white", "Green + white", "Red + white", "Yellow + black"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A triangular sign always indicates:", options: ["Mandatory rule", "Warning", "Prohibition", "Information"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Traffic sign symbols are designed to be:", options: ["Decorative", "Complex", "Easily understood", "Language dependent"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "A cyclist lane sign applies mainly to:", options: ["Cars", "Trucks", "Cyclists", "Pedestrians"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Signs indicating minimum speed are usually:", options: ["Red circle", "Blue circle", "Triangle", "Rectangle"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Signs indicating end of restrictions usually show:", options: ["Red border", "Black diagonal line", "Green arrow", "Yellow background"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Mandatory direction signs tell drivers:", options: ["What they must do", "What they may do", "What they should avoid", "What is optional"], answer: 0},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Road markings are considered:", options: ["Decorative", "Traffic routing elements", "Advertisements", "Optional guidance"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Pedestrian crossing lines are part of:", options: ["Traffic signs", "Road markings", "Traffic lights", "Signals only"], answer: 1},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Ignoring road markings can lead to:", options: ["Nothing", "Improved flow", "Violations and accidents", "Rewards"], answer: 2},
+            {section: "TRAFFIC SIGNS (HEAVY + TRICKY)", q: "Traffic signs apply to:", options: ["Drivers only", "Pedestrians only", "All road users", "Police only"], answer: 2},
+
+            // SECTION 8 – VIOLATIONS, FINES & POINTS (HARD) (Q161–200)
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "License withdrawal occurs when points reach:", options: ["18", "20", "22", "24"], answer: 3},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Driving under alcohol or drugs results in:", options: ["Warning", "Fine only", "24 points", "No action"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Drifting for the first time results in:", options: ["Warning", "Vehicle impound and fine", "License renewal", "No penalty"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Running a red traffic light fine range is:", options: ["500–900 SAR", "1,000–2,000 SAR", "3,000–6,000 SAR", "5,000–10,000 SAR"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Not wearing a seat belt results in:", options: ["1 point", "2 points", "4 points", "6 points"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Using a mobile phone while driving results in:", options: ["No fine", "Fine only", "Fine + points", "License cancellation"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Overtaking in prohibited areas results in:", options: ["Warning", "Points and fine", "Reward", "No penalty"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Driving against traffic direction is considered:", options: ["Minor violation", "Major violation", "Allowed at night", "Optional"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Speeding more than 25 km/h gives:", options: ["2 points", "4 points", "6 points", "8 points"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Exceeding speed limits repeatedly may lead to:", options: ["Reward", "Reduced fine", "License withdrawal", "No action"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Not stopping at STOP sign results in:", options: ["Warning", "Fine + points", "License renewal", "No action"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Parking in places for people with special needs results in:", options: ["No penalty", "Warning", "Fine", "Reward"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Using emergency lane without emergency is:", options: ["Allowed", "Encouraged", "Traffic violation", "Mandatory"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Carrying passengers in vehicle trunk is:", options: ["Allowed", "Allowed for short distance", "Prohibited", "Optional"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Driving vehicle with expired license is:", options: ["Allowed", "Minor offense", "Violation", "Rewarded"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Not giving way at intersections results in:", options: ["No issue", "Fine", "Points", "Fine and/or points"], answer: 3},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Driving without insurance is:", options: ["Allowed", "Warning", "Traffic violation", "Encouraged"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Failure to install license plate correctly results in:", options: ["No action", "Fine", "Reward", "Promotion"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Using phone without hands-free while driving results in:", options: ["Reward", "Warning", "Points", "Fine and points"], answer: 3},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Driving with damaged plates results in:", options: ["Allowed", "Ignored", "Violation", "No action"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Overloading vehicles beyond limit results in:", options: ["Reward", "Violation", "Ignored", "Encouraged"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Failure to yield to emergency vehicles results in:", options: ["Warning", "No penalty", "Traffic violation", "Reward"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Gathering at accident scene results in:", options: ["No action", "Fine", "Reward", "Encouragement"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Leaving children under 10 alone in vehicle results in:", options: ["Allowed", "Warning", "Violation", "Reward"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Driving with unclear plates results in:", options: ["Allowed", "Ignored", "Violation", "Encouraged"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Pedestrian crossing highways results in:", options: ["Allowed", "Encouraged", "Violation", "Optional"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Using vehicle for unlicensed purpose results in:", options: ["Allowed", "No issue", "Violation", "Reward"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Failure to comply with officer's hand signals results in:", options: ["Warning", "Violation", "Reward", "No action"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Driving without brakes or lights results in:", options: ["Allowed", "Minor issue", "Violation", "Reward"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Dribbling quickly between vehicles is considered:", options: ["Safe driving", "Normal", "Reckless driving", "Recommended"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Parking on sidewalks results in:", options: ["Allowed", "Violation", "Encouraged", "Reward"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Using unauthorized emergency alarms results in:", options: ["Allowed", "Violation", "Reward", "Encouraged"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Driving during license withdrawal period results in:", options: ["Warning", "Treated as no license", "No penalty", "Reward"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Reaching 24 points for second time results in withdrawal for:", options: ["1 month", "3 months", "6 months", "1 year"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Reaching 24 points for third time results in withdrawal for:", options: ["3 months", "6 months", "1 year", "Permanent"], answer: 2},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Permanent license revocation allows reapplication after:", options: ["6 months", "1 year", "2 years", "5 years"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Paying fine late results in paying:", options: ["Minimum fine", "Maximum fine", "Half fine", "No fine"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Traffic violations can be paid via:", options: ["Police station only", "ATM and banking services", "Cash only", "Insurance company"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Automatic violations are recorded using:", options: ["Police notes", "Cameras", "Verbal warning", "Drivers report"], answer: 1},
+            {section: "VIOLATIONS, FINES & POINTS (HARD)", q: "Violation points are recorded in:", options: ["Vehicle file", "Driver record", "Insurance record", "Police log only"], answer: 1},
+
+            // SECTION 9 – PRIORITY & SCENARIO TRAPS (Q201–240)
+            {section: "PRIORITY & SCENARIO TRAPS", q: "At an intersection with no signs, priority goes to:", options: ["Bigger vehicle", "Faster vehicle", "Vehicle from right", "Vehicle from left"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "In roundabout without signals, priority is for:", options: ["Entering vehicles", "Vehicles inside", "Trucks", "Buses"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Green light but officer signals stop, driver must:", options: ["Follow light", "Follow officer", "Ignore both", "Decide himself"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Turning right at intersection, driver must give way to:", options: ["Vehicles only", "Pedestrians crossing", "No one", "Bicycles only"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Overtaking is prohibited at:", options: ["Straight road", "Broken line", "Curves and hills", "Highways"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Driving on shoulder without emergency is:", options: ["Allowed", "Optional", "Violation", "Encouraged"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Double solid line means:", options: ["Crossing allowed", "Overtaking allowed", "No crossing", "Parking allowed"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Flashing green pedestrian signal means:", options: ["Start crossing", "Stop immediately", "Finish crossing quickly", "Ignore signal"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Pedestrians already crossing during blinking green should:", options: ["Return", "Sit", "Finish quickly", "Stop"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Red pedestrian signal means:", options: ["Cross quickly", "Do not cross", "Cross carefully", "Optional"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Emergency vehicle approaching from behind requires driver to:", options: ["Stop suddenly", "Follow it", "Clear the way", "Speed up"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Minimum distance behind emergency vehicle is:", options: ["20 m", "30 m", "50 m", "100 m"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Following emergency vehicles closely is:", options: ["Allowed", "Safe", "Prohibited", "Recommended"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "School bus stopped for students requires other vehicles to:", options: ["Overtake", "Stop and wait", "Honk", "Change lane"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "School bus doors should open only when:", options: ["Moving", "Fully stopped", "Slowing", "On highway"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Entering and exiting school bus must be from:", options: ["Left side", "Right side", "Road side", "Rear"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "If unsure in traffic situation, safest action is to:", options: ["Speed up", "Honk", "Slow down", "Follow others"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Driver must always be prepared to stop when:", options: ["Road is empty", "Pedestrians nearby", "Speed is low", "Lights are green"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Driving at night requires extra caution because of:", options: ["Silence", "Reduced visibility", "Less traffic", "Open roads"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Poor visibility requires driver to:", options: ["Increase speed", "Reduce safety distance", "Increase safety distance", "Ignore signs"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Driver fatigue mainly affects:", options: ["Engine", "Reaction time", "Road width", "Tires"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "A tired driver should:", options: ["Continue slowly", "Drink coffee and continue", "Stop driving", "Ignore fatigue"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Using horn unnecessarily is:", options: ["Encouraged", "Mandatory", "Violation", "Rewarded"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Engine should not be turned off while driving because it:", options: ["Saves fuel", "Removes control", "Improves safety", "Reduces noise"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Carrying people outside passenger space is:", options: ["Allowed", "Prohibited", "Recommended", "Optional"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Washing vehicle on public road is:", options: ["Allowed", "Encouraged", "Prohibited", "Mandatory"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Vehicle breakdown on road requires driver to:", options: ["Leave vehicle", "Block traffic", "Clear road and warn others", "Sleep inside"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "At night, broken-down vehicle must be secured with:", options: ["White lights", "Red warning lights", "Blue lights", "No lights"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Leaving vehicle unlocked with engine running is:", options: ["Allowed", "Safe", "Violation", "Recommended"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Opening vehicle doors must ensure:", options: ["Fast exit", "No danger to others", "Speed", "Noise"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Passengers must enter/exit vehicle from:", options: ["Road side", "Any side", "Sidewalk side", "Rear"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Seat belt is mandatory for:", options: ["Driver only", "Front passengers only", "All passengers", "Adults only"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Children under 10 years should sit:", options: ["Front seat", "Driver lap", "Rear seat", "Trunk"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Child safety seats are required mainly for:", options: ["Comfort", "Law only", "Safety", "Design"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Driver responsibility includes ensuring:", options: ["Music volume", "Passengers wear seat belts", "Phone charged", "Windows tinted"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Driving while angry or irritated is:", options: ["Safe", "Encouraged", "Dangerous", "Mandatory"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Alcohol consumption before driving results in:", options: ["Better focus", "Reduced reaction", "Increased safety", "No effect"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Medication affecting alertness requires driver to:", options: ["Ignore warning", "Drive normally", "Avoid driving", "Speed up"], answer: 2},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "Defensive driving mainly means:", options: ["Driving fast", "Avoiding others' mistakes", "Ignoring rules", "Aggressive driving"], answer: 1},
+            {section: "PRIORITY & SCENARIO TRAPS", q: "The main responsibility of every driver is to:", options: ["Reach fast", "Save fuel", "Ensure safety", "Avoid fines"], answer: 2},
+
+            // SECTION 10 – DRIVER OBLIGATIONS & BEHAVIOR (Q241–280)
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "A driver must not drive a vehicle when he is:", options: ["Calm", "Alert", "Extremely tired", "Focused"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Driving while sick is prohibited because it:", options: ["Increases fuel use", "Affects control and reaction", "Improves awareness", "Reduces speed"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Using a mobile phone while driving mainly affects:", options: ["Engine power", "Reaction time", "Tire grip", "Headlights"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Eating or drinking while driving is dangerous because it:", options: ["Blocks traffic", "Distracts driver", "Saves time", "Improves focus"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Before starting the vehicle, driver must ensure:", options: ["Phone is charged", "Seat belt is fastened", "Windows are tinted", "Music is on"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Driver must adjust mirrors mainly to:", options: ["Improve appearance", "Reduce blind spots", "Increase speed", "Reduce fuel"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "A driver must signal before:", options: ["Accelerating", "Changing lanes", "Braking normally", "Driving straight"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Blind spots are areas that:", options: ["Are clearly visible", "Cannot be seen in mirrors", "Are behind traffic signs", "Are well lit"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Checking blind spot is done by:", options: ["Using horn", "Looking over shoulder", "Increasing speed", "Flashing lights"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Lane change is allowed only when:", options: ["Driver wants", "It does not endanger others", "Road is empty", "Speed is high"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Sudden braking without reason is:", options: ["Encouraged", "Safe", "Traffic violation", "Recommended"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Using horn unnecessarily is prohibited because it:", options: ["Saves fuel", "Disturbs others", "Improves safety", "Is mandatory"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Driver must not obstruct traffic by:", options: ["Driving steadily", "Sudden stopping", "Following rules", "Keeping distance"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Vehicle must not roll on slope when engine is off because:", options: ["It saves fuel", "It may cause accidents", "It cools engine", "It is allowed"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Carrying passengers outside passenger space is:", options: ["Allowed", "Prohibited", "Recommended", "Optional"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Repairing vehicle on public road is:", options: ["Allowed", "Encouraged", "Prohibited", "Mandatory"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Throwing garbage from vehicle is:", options: ["Allowed", "Harmless", "Violation", "Encouraged"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Using vehicle in rallies without permission is:", options: ["Allowed", "Optional", "Prohibited", "Mandatory"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "In case of vehicle malfunction while driving, driver must:", options: ["Continue driving", "Clear the road immediately", "Block traffic", "Ignore problem"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "At daytime breakdown, warning sign must be placed within:", options: ["Braking distance", "Stopping distance", "Reaction distance", "Blind spot"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "At night breakdown, vehicle must be secured with:", options: ["White lights", "Red lights", "Blue lights", "No lights"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "When leaving vehicle, driver must:", options: ["Leave engine running", "Lock vehicle and remove key", "Leave doors open", "Ignore safety"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Opening vehicle doors must ensure:", options: ["Fast exit", "No danger to others", "Noise", "Speed"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Passengers must enter/exit vehicle from:", options: ["Road side", "Any side", "Sidewalk side", "Rear"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Seat belt law applies to:", options: ["Driver only", "Front seat only", "All passengers", "Adults only"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Exception to seat belt law requires:", options: ["Driver permission", "Medical evidence", "Insurance letter", "Police request"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Children under 10 years must not sit in:", options: ["Rear seat", "Child seat", "Front seat", "Middle seat"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Child safety seats are required mainly to:", options: ["Follow law", "Improve comfort", "Protect children", "Decorate car"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Driver is responsible for ensuring seat belts of:", options: ["Himself only", "Front passenger only", "All passengers", "Children only"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Entry/exit of passengers on public road must be from:", options: ["Left side", "Right side", "Road center", "Any side"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Driving while angry or irritated is:", options: ["Safe", "Encouraged", "Dangerous", "Recommended"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Alcohol consumption before driving results in:", options: ["Better control", "Reduced reaction", "Increased focus", "No effect"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Medication affecting alertness requires driver to:", options: ["Ignore warning", "Drive slowly", "Avoid driving", "Speed up"], answer: 2},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Defensive driving means:", options: ["Aggressive driving", "Anticipating dangers", "Driving fast", "Ignoring others"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "A defensive driver always tries to:", options: ["Win road fights", "Avoid others' mistakes", "Drive faster", "Overtake"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Driver must always stay alert to:", options: ["Music", "Road users", "Phone", "Dashboard"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Poor judgment while driving may lead to:", options: ["Faster arrival", "Accidents", "Rewards", "Fuel saving"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Sound judgment means:", options: ["Ignoring rules", "Taking safe decisions", "Speeding", "Competing"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Driving legally requires compliance with:", options: ["Personal rules", "Traffic laws", "Other drivers", "Vehicle color"], answer: 1},
+            {section: "DRIVER OBLIGATIONS & BEHAVIOR", q: "Driver's primary responsibility is:", options: ["Speed", "Comfort", "Safety", "Fuel economy"], answer: 2},
+
+            // SECTION 11 – FINAL EXAM-KILLER SCENARIOS (Q281–360)
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "You approach intersection: green light ON, officer signals STOP. What do you do?", options: ["Follow green light", "Follow officer", "Ignore both", "Speed up"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "At equal intersection without signs, priority is given to vehicle from:", options: ["Left", "Right", "Faster side", "Bigger vehicle"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Inside roundabout with no signals, priority is for:", options: ["Entering vehicles", "Vehicles inside", "Trucks", "Buses"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "You want to change lane but another vehicle is in your blind spot. You should:", options: ["Change lane quickly", "Honk", "Wait until clear", "Accelerate"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "You are overtaking and see a double solid line ahead. You must:", options: ["Continue overtaking", "Speed up", "Abort overtaking", "Ignore marking"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "You see pedestrians waiting at crossing without lights. You must:", options: ["Continue", "Speed up", "Stop and give way", "Honk"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Pedestrian signal blinking green. Pedestrian already crossing should:", options: ["Stop", "Return", "Finish quickly", "Sit"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Red pedestrian signal but no vehicles. Pedestrian should:", options: ["Cross", "Run", "Wait", "Ignore signal"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "You are turning right at intersection and pedestrians are crossing. You must:", options: ["Proceed", "Give way", "Honk", "Speed up"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Emergency vehicle approaches from behind using siren. You must:", options: ["Stop suddenly", "Follow it", "Clear the way", "Speed up"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Minimum safe distance behind emergency vehicle is:", options: ["20 m", "30 m", "50 m", "100 m"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Following emergency vehicle closely is dangerous because it:", options: ["Saves time", "Obstructs emergency work", "Improves safety", "Is allowed"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "School bus stopped to pick students. You must:", options: ["Overtake", "Stop and wait", "Honk", "Change lane"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "School bus doors must open only when bus is:", options: ["Slowing", "Moving", "Fully stopped", "On highway"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Entering school bus must be from:", options: ["Left side", "Right side", "Rear", "Road center"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Driving on shoulder without emergency is:", options: ["Allowed", "Optional", "Violation", "Recommended"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Double continuous road line means:", options: ["Crossing allowed", "Overtaking allowed", "No crossing", "Parking allowed"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Overtaking is prohibited at:", options: ["Straight road", "Broken line", "Curves and hills", "Multi-lane road"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Poor visibility requires driver to:", options: ["Increase speed", "Reduce safety distance", "Increase safety distance", "Ignore signs"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Driving at night requires extra caution mainly due to:", options: ["Silence", "Reduced visibility", "Empty roads", "Speed cameras"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Driver fatigue affects mainly:", options: ["Engine", "Reaction time", "Tires", "Mirrors"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "A tired driver should:", options: ["Continue slowly", "Drink coffee and drive", "Stop driving", "Ignore fatigue"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Sudden lane change without signal may cause:", options: ["Smooth flow", "Accidents", "Faster travel", "Rewards"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Safety distance should be increased when:", options: ["Road is dry", "Visibility is poor", "Traffic is light", "Speed is low"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Wet road mainly increases:", options: ["Reaction distance", "Braking distance", "Engine power", "Visibility"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Heavy vehicle load increases:", options: ["Control", "Braking distance", "Acceleration", "Stability"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Speeding in residential areas is dangerous mainly because of:", options: ["Speed cameras", "Pedestrians", "Road signs", "Traffic lights"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Driver must always be ready to stop when:", options: ["Traffic is light", "Danger may appear", "Speed is low", "Music is low"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "A warning sign ahead requires driver to:", options: ["Ignore", "Be cautious", "Speed up", "Stop always"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "If unsure in traffic situation, best action is to:", options: ["Speed up", "Honk", "Slow down", "Follow others"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Driver responsibility includes anticipating:", options: ["Music changes", "Others' mistakes", "Engine failure", "Weather forecast"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "A safe driver prioritizes:", options: ["Speed", "Safety", "Comfort", "Competition"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Running red light results in:", options: ["Reward", "Heavy fine", "License upgrade", "No action"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "License withdrawal occurs at:", options: ["18 points", "20 points", "22 points", "24 points"], answer: 3},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Driving under alcohol/drugs results in:", options: ["Warning", "Severe penalty", "Reward", "License renewal"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Using mobile phone while driving mainly affects:", options: ["Speed", "Reaction", "Engine", "Fuel"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Not wearing seat belt gives:", options: ["No penalty", "Points and fine", "Reward", "Insurance benefit"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Leaving accident scene without reason is:", options: ["Allowed", "Minor issue", "Criminal offense", "Optional"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Accident with injuries must be reported to:", options: ["Najm only", "Hospital only", "Emergency services", "Insurance only"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Damage-only accident must be reported to:", options: ["Police", "Najm", "Hospital", "Court"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Accident death within 30 days is recorded as:", options: ["Injury", "Minor", "Death", "Property damage"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Fine unpaid within period results in:", options: ["Minimum fine", "Maximum fine", "Half fine", "No fine"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Violation points are recorded in:", options: ["Vehicle file", "Driver record", "Insurance file", "Police log"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Ignoring officer's hand signals results in:", options: ["Reward", "Violation", "No action", "License renewal"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Traffic officer instructions have priority over:", options: ["Traffic signs", "Traffic lights", "Road markings", "All of the above"], answer: 3},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Driving against traffic direction is:", options: ["Minor error", "Major violation", "Allowed at night", "Optional"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Drifting for second time results in:", options: ["Warning", "Increased penalty", "Reward", "License upgrade"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Permanent license revocation allows reapplication after:", options: ["6 months", "1 year", "2 years", "5 years"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Reaching 24 points for third time results in withdrawal for:", options: ["3 months", "6 months", "1 year", "Permanent"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Emergency lane misuse is:", options: ["Allowed", "Recommended", "Violation", "Mandatory"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Parking in disabled space without permit is:", options: ["Allowed", "Encouraged", "Violation", "Optional"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Leaving children under 10 alone in vehicle is:", options: ["Allowed", "Warning", "Violation", "Recommended"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Using unauthorized emergency alarms is:", options: ["Allowed", "Violation", "Reward", "Mandatory"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Carrying loads not secured properly is:", options: ["Allowed", "Violation", "Encouraged", "Optional"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Using vehicle for unlicensed purpose is:", options: ["Allowed", "Ignored", "Violation", "Reward"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Tampering with license plates is:", options: ["Allowed", "Minor issue", "Serious violation", "Recommended"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Driving without brakes or lights is:", options: ["Allowed", "Safe", "Violation", "Optional"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Speed limit signs indicate:", options: ["Minimum speed", "Maximum allowed speed", "Recommended speed", "Optional speed"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "End of speed limit sign means:", options: ["New limit starts", "No speed restriction", "Previous limit ends", "Speed increases"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Prohibition signs must be:", options: ["Ignored sometimes", "Followed strictly", "Followed optionally", "Followed by trucks only"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Warning signs require drivers to:", options: ["Stop always", "Be alert", "Speed up", "Ignore"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Guide signs provide:", options: ["Laws", "Warnings", "Directions", "Penalties"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Temporary work zone signs are usually:", options: ["Green", "Blue", "Yellow", "White"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Traffic signs are reflective mainly for:", options: ["Decoration", "Night visibility", "Color", "Shape"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Road markings are important because they:", options: ["Decorate roads", "Guide traffic", "Slow vehicles", "Block lanes"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Ignoring road markings may result in:", options: ["Rewards", "Smooth driving", "Violations", "No action"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Mandatory signs are usually:", options: ["Triangular", "Circular and blue", "Rectangular", "Brown"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Prohibition signs are usually:", options: ["Blue", "Green", "Red", "Yellow"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "STOP sign shape is unique to ensure:", options: ["Beauty", "Recognition", "Size", "Cost"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Give-way sign shape is:", options: ["Circle", "Square", "Inverted triangle", "Rectangle"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Pedestrian crossing signs warn drivers to:", options: ["Speed up", "Slow down", "Ignore pedestrians", "Honk"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Pedestrians are most vulnerable because:", options: ["They are slow", "They lack protection", "Roads are wide", "Cars are new"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Driver must always give priority to:", options: ["Faster vehicles", "Pedestrians at crossings", "Larger vehicles", "Motorcycles"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Pedestrian crossing highways is:", options: ["Allowed", "Optional", "Violation", "Recommended"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Pedestrian signal red means:", options: ["Cross carefully", "Cross quickly", "Do not cross", "Optional"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Emergency vehicles priority applies:", options: ["Only at night", "Only on highways", "At all times", "Only in cities"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "School bus safety rules exist mainly to protect:", options: ["Drivers", "Vehicles", "Students", "Traffic"], answer: 2},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "Failure to give way to school bus is:", options: ["Allowed", "Violation", "Optional", "Recommended"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "The safest driver behavior is always to:", options: ["Be aggressive", "Be patient and cautious", "Drive fast", "Compete"], answer: 1},
+            {section: "FINAL EXAM-KILLER SCENARIOS", q: "The ultimate goal of traffic laws is to ensure:", options: ["Speed", "Revenue", "Safety", "Comfort"], answer: 2}
+        ];
+
+        let userAnswers = new Array(questions.length).fill(null);
+        let currentFilter = 'all';
+
+        function initializeTest() {
+            renderQuestions();
+            updateStats();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            
+            let currentSection = '';
+            let displayCount = 0;
+
+            questions.forEach((q, index) => {
+                // Apply filter
+                if (currentFilter === 'unanswered' && userAnswers[index] !== null) return;
+                if (currentFilter === 'correct' && (userAnswers[index] === null || userAnswers[index] !== q.answer)) return;
+                if (currentFilter === 'wrong' && (userAnswers[index] === null || userAnswers[index] === q.answer)) return;
+
+                displayCount++;
+
+                // Add section title if new section
+                if (q.section !== currentSection) {
+                    currentSection = q.section;
+                    const sectionDiv = document.createElement('div');
+                    sectionDiv.className = 'section-title';
+                    sectionDiv.textContent = `🔹 ${currentSection}`;
+                    container.appendChild(sectionDiv);
+                }
+
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.id = `question-${index}`;
+                
+                if (userAnswers[index] !== null) {
+                    questionDiv.classList.add(userAnswers[index] === q.answer ? 'answered-correct' : 'answered-wrong');
+                }
+
+                let optionsHTML = '';
+                q.options.forEach((option, optIndex) => {
+                    let optionClass = 'option';
+                    if (userAnswers[index] !== null) {
+                        optionClass += ' disabled';
+                        if (optIndex === q.answer) {
+                            optionClass += ' correct';
+                        } else if (optIndex === userAnswers[index]) {
+                            optionClass += ' wrong';
+                        }
+                    }
+                    
+                    optionsHTML += `
+                        <div class="${optionClass}" onclick="selectAnswer(${index}, ${optIndex})">
+                            <div class="option-letter">${String.fromCharCode(65 + optIndex)}</div>
+                            <div>${option}</div>
+                        </div>
+                    `;
+                });
+
+                let feedbackHTML = '';
+                if (userAnswers[index] !== null) {
+                    const isCorrect = userAnswers[index] === q.answer;
+                    feedbackHTML = `
+                        <div class="feedback show ${isCorrect ? 'correct' : 'wrong'}">
+                            ${isCorrect ? '✓ Correct!' : `✗ Wrong! The correct answer is: ${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`}
+                        </div>
+                    `;
+                }
+
+                questionDiv.innerHTML = `
+                    <div class="question-number">Question ${index + 1}</div>
+                    <div class="question-text">${q.q}</div>
+                    <div class="options">${optionsHTML}</div>
+                    ${feedbackHTML}
+                `;
+
+                container.appendChild(questionDiv);
+            });
+
+            if (displayCount === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #666;">No questions match the current filter.</div>';
+            }
+        }
+
+        function selectAnswer(questionIndex, optionIndex) {
+            if (userAnswers[questionIndex] !== null) return; // Already answered
+
+            userAnswers[questionIndex] = optionIndex;
+            const q = questions[questionIndex];
+            const isCorrect = optionIndex === q.answer;
+
+            // Update question appearance
+            const questionDiv = document.getElementById(`question-${questionIndex}`);
+            questionDiv.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+            // Disable all options and mark correct/wrong
+            const options = questionDiv.querySelectorAll('.option');
+            options.forEach((opt, idx) => {
+                opt.classList.add('disabled');
+                if (idx === q.answer) {
+                    opt.classList.add('correct');
+                } else if (idx === optionIndex) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            // Show feedback
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = `feedback show ${isCorrect ? 'correct' : 'wrong'}`;
+            feedbackDiv.textContent = isCorrect 
+                ? '✓ Correct!' 
+                : `✗ Wrong! The correct answer is: ${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`;
+            
+            questionDiv.appendChild(feedbackDiv);
+
+            updateStats();
+        }
+
+        function updateStats() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            const correct = userAnswers.filter((a, i) => a === questions[i].answer).length;
+            const wrong = answered - correct;
+            const percentage = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+            const progress = (answered / questions.length) * 100;
+
+            document.getElementById('answeredCount').textContent = answered;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            document.getElementById('scorePercent').textContent = percentage + '%';
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            // Show completion message if all answered
+            if (answered === questions.length) {
+                showCompletionMessage(correct, questions.length, percentage);
+            }
+        }
+
+        function showCompletionMessage(correct, total, percentage) {
+            const container = document.getElementById('questionsContainer');
+            const message = document.createElement('div');
+            message.className = 'completion-message';
+            message.innerHTML = `
+                <h2>🎉 Test Completed!</h2>
+                <div class="score">${percentage}%</div>
+                <p>You answered ${correct} out of ${total} questions correctly.</p>
+                <p>${percentage >= 80 ? '✅ Excellent work! You\'re ready for the exam!' : percentage >= 60 ? '👍 Good job! Review the wrong answers to improve.' : '📚 Keep studying! Review the topics you missed.'}</p>
+            `;
+            container.insertBefore(message, container.firstChild);
+        }
+
+        function filterQuestions(filter) {
+            currentFilter = filter;
+            
+            // Update button states
+            document.querySelectorAll('.filter-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderQuestions();
+        }
+
+        function resetTest() {
+            if (confirm('Are you sure you want to reset the test? All progress will be lost.')) {
+                userAnswers = new Array(questions.length).fill(null);
+                currentFilter = 'all';
+                document.querySelectorAll('.filter-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.filter-button')[0].classList.add('active');
+                renderQuestions();
+                updateStats();
+                scrollToTop();
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize the test
+        initializeTest();
+    </script>
+</body>
+</html>
